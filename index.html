@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibeboard — холст для референсов</title>
+  <meta name="description" content="Холст для референсов перед дизайном: картинки, цвета и заметки, подписи и экспорт в PNG. Всё работает локально.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top reveal">
+      <div>
+        <p class="kicker">Инструмент · 03</p>
+        <h1>Vibeboard</h1>
+        <p class="lede">Холст для референсов перед дизайном.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/true1ovebf/vibeboard" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Код на GitHub
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="card toolbar reveal" style="--d:1" aria-label="Панель инструментов">
+        <div class="toolbar-row">
+          <button type="button" class="btn btn-primary" id="addImageBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Добавить изображение
+          </button>
+          <button type="button" class="btn btn-ghost" id="addColorBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            Добавить цвет
+          </button>
+          <button type="button" class="btn btn-ghost" id="addNoteBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            Добавить заметку
+          </button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" id="exportBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Экспорт PNG
+          </button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            Очистить доску
+          </button>
+        </div>
+        <div class="confirm" id="confirmStrip" hidden>
+          <span>Убрать все карточки?</span>
+          <button type="button" class="btn btn-primary" id="confirmYes">Да, очистить</button>
+          <button type="button" class="btn btn-ghost" id="confirmNo">Отмена</button>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+        <input type="color" id="colorInput" class="visually-hidden" value="#5A4BFF" aria-label="Цвет новой карточки">
+      </section>
+
+      <section class="board-viewport reveal" style="--d:2" id="viewport" role="group" aria-label="Доска референсов">
+        <div class="board" id="board"></div>
+        <div class="board-empty" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <p>Пока пусто — добавьте изображение или цвет</p>
+        </div>
+      </section>
+      <p class="hint-line reveal" style="--d:3">Перетаскивайте карточки. Двойной клик по подписи — изменить. Delete — удалить.</p>
+    </main>
+
+    <footer class="footer reveal" style="--d:4">Идея и дизайн — Александра Сёмкина. Код собран с помощью ИИ в Cursor.</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
